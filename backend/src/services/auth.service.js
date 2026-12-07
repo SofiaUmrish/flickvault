@@ -81,3 +81,19 @@ export const loginUser = async ({email, password}) => {
 
     return {user, token}
 }
+
+export const getUserById = async(userId) => {
+    const user = await prisma.user.findUnique({
+        where:{
+            id: userId
+        },
+        select:{
+            id: true,
+            name: true,
+            email: true,
+            createdAt: true,
+        }
+    })
+    
+    return user
+}

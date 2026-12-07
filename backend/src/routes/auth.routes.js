@@ -7,9 +7,9 @@ import { registerSchema, loginSchema } from "../schemas/auth.schema.js";
 
 const authRoutes = Router();
 
-authRoutes.post("/register", validate(registerSchema), register)
+authRoutes.post("/register", validate(registerSchema, "body"), register)
 
-authRoutes.post("/login", validate(loginSchema), login);
+authRoutes.post("/login", validate(loginSchema, "body"), login);
 
 authRoutes.get("/me", verifyToken, getMe);
 
