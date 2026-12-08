@@ -16,7 +16,7 @@ export const registerUser = async ({ name, email, password }) => {
 
     const hashedPassword = await bcrypt.hash(password, 12);
 
-    const newUser = await prisma.user.create({
+    const user = await prisma.user.create({
         data:{
             name,
             email,
@@ -33,12 +33,12 @@ export const registerUser = async ({ name, email, password }) => {
     });
 
     const token = jwt.sign(
-        {userId: newUser.id},
+        {userId: user.id},
         process.env.JWT_SECRET,
         { expiresIn: "7d" }
     );
 
-    return {newUser, token}
+    return {user, token}
 }
 
 export const loginUser = async ({email, password}) => {
