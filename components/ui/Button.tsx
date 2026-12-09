@@ -5,9 +5,10 @@ interface ButtonProps {
     variant?: "primary" | "secondary" | "ghost";
     onClick?: () => void;
     disabled?: boolean;
+    type?: "button" | "submit" | "reset";
   }
 
-export default function Button({ children, variant="primary", onClick, disabled }: ButtonProps){
+export default function Button({ children, variant="primary", onClick, disabled, type = "button" }: ButtonProps){
     
 
     const variants = {
@@ -21,7 +22,7 @@ export default function Button({ children, variant="primary", onClick, disabled 
     return(
 
         <button
-            type="button" 
+            type={type}
             className={`flex shrink-0 whitespace-nowrap justify-center items-center gap-2 rounded-3xl px-5 py-2 md:px-10 md:py-3 font-semibold md:font-bold transition-all duration-300 hover:scale-105 ${variants[variant]} disabled:opacity-50 disabled:cursor-not-allowed`}
             onClick={onClick}
             disabled={disabled}

@@ -1,10 +1,15 @@
+import { cookies } from "next/headers";
 import Link from "next/link";
-import { Film, House, Compass, Heart, Search} from "lucide-react";
+import { Film, House, Compass, Heart, Search, UserRound} from "lucide-react";
 import MobileMenu from "@/components/layout/MobileMenu";
 import NavLink from "@/components/layout/NavLink";
 import ThemeToggle from "@/components/layout/ThemeToggle";
 
-export default function Header(){
+export default async function Header(){
+
+    const cookieStore = await cookies();
+    const token = cookieStore.get("token")?.value;
+    const isAuthenticated = Boolean(token);
 
     return(
         <header className="w-full sticky top-0 z-50 bg-surface border-b border-border py-4 md:py-5 px-4">
@@ -57,6 +62,13 @@ export default function Header(){
 
                 <div className="flex gap-4">
                     <ThemeToggle/>
+                    <Link
+                        href={isAuthenticated ? "/account" : "/login"}
+                        aria-label={isAuthenticated ? "My Account" : "Sign In"}
+                        className="p-2 rounded-full text-muted hover:bg-surface-hover hover:text-accent transition-colors duration-200"
+                    >
+                        <UserRound size={25} />
+                    </Link>
                     <MobileMenu />
                 </div>
             </div>
